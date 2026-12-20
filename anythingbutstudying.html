@@ -94,9 +94,6 @@ noscript{position:absolute;bottom:3vh;left:6.3vw}
 (() => {
  const $ = id => document.getElementById(id);
  const link = location.href;
- const size = 40048510;
- const digest = '4032191ce82202dbae15b698a8d33e97097b10675f74abdedfa2cf7f9d77f99c';
- const url = '/aftertide-assets/island-4032191ce82202db.bin';
  $('copy').onclick = async () => {
    try {
      await navigator.clipboard.writeText(link);
@@ -107,39 +104,88 @@ noscript{position:absolute;bottom:3vh;left:6.3vw}
      $('address').select();
    }
  };
- function progress(bytes){
-   const pc = Math.min(100,Math.floor(100*bytes/size));
-   $('bar').setAttribute('aria-valuenow',pc);
-   $('bar').firstElementChild.style.transform='scaleX('+(pc/100)+')';
-   $('percent').textContent=pc+'%';
+ // Only main can publish to the game's GitHub Pages environment. Keep a
+ // complete, known-good release on this origin for outages and failed checks.
+ const channel='https://saivivekvenna.github.io/aftertide/';
+ const fallback={url:'/aftertide-assets/island-4032191ce82202db.bin',bytes:40048510,
+                 sha256:'4032191ce82202dbae15b698a8d33e97097b10675f74abdedfa2cf7f9d77f99c'};
+ const radio={"url": "/aftertide-assets/vesper-a468c5909a806ecb.bin", "bytes": 12450361, "sha256": "a468c5909a806ecbe4691f523fd3982dd7eaee2f85442acedec1367eb8857f1e"};
+ function progress(bytes,total){
+  const pc=Math.min(100,Math.floor(100*bytes/total));
+  $('bar').setAttribute('aria-valuenow',pc);
+  $('bar').firstElementChild.style.transform='scaleX('+(pc/100)+')';
+  $('percent').textContent=pc+'%';
+ }
+ async function download(asset,advance,signal){
+  const result=await fetch(asset.url,{signal,credentials:'omit'});
+  if(!result.ok)throw Error('Game request failed ('+result.status+')');
+  const reader=result.body.getReader(),parts=[];
+  let n=0;
+  for(;;){
+   const {value,done}=await reader.read();
+   if(done)break;
+   n+=value.length;
+   if(n>asset.bytes)throw Error('Unexpected game size');
+   parts.push(value);
+   advance(value.length);
+  }
+  if(n!==asset.bytes)throw Error('Incomplete transfer');
+  const data=new Blob(parts);
+  const hash=await crypto.subtle.digest('SHA-256',await data.arrayBuffer());
+  if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==asset.sha256)throw Error('Unexpected game data');
+  return new Response(data.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ }
+ async function release(){
+  const request=new AbortController();
+  const timer=setTimeout(()=>request.abort(),6000);
+  try{
+   // Bypass cached release pointers while keeping large files cacheable by hash.
+   const response=await fetch(channel+'release.json?t='+Date.now(),{signal:request.signal,cache:'no-store',credentials:'omit'});
+   if(!response.ok)throw Error('Release lookup failed');
+   const m=await response.json();
+   if(m.version!==1||!/^[a-f0-9]{40}$/.test(m.commit)||!/^[a-f0-9]{64}$/.test(m.sha256)||
+      !Number.isSafeInteger(m.bytes)||m.bytes<=0||m.bytes>100*1024*1024)throw Error('Invalid game manifest');
+   return {url:channel+'island-'+m.sha256+'.bin',bytes:m.bytes,sha256:m.sha256,commit:m.commit};
+  }finally{clearTimeout(timer)}
+ }
+ async function prepare(game,mix){
+  const request=new AbortController();
+  let timer,received=0;
+  const total=game.bytes+(mix?radio.bytes:0);
+  function advance(n){
+   clearTimeout(timer);
+   timer=setTimeout(()=>request.abort(),20000);
+   progress(received+=n,total);
+  }
+  try{
+   advance(0);
+   const [html,tracks]=await Promise.all([
+    download(game,advance,request.signal),
+    mix?download(radio,advance,request.signal):null
+   ]);
+   $('stage').textContent='Preparing the island';
+   const doc=new DOMParser().parseFromString(html,'text/html');
+   const scripts=Array.from(doc.querySelectorAll('script:not([type])'));
+   if(scripts.length!==2||!doc.getElementById('front'))throw Error('Wrong game format');
+   return {doc,scripts,tracks:tracks&&JSON.parse(tracks),commit:game.commit||'fallback'};
+  }finally{clearTimeout(timer);request.abort()}
+ }
+ async function load(){
+  try{
+   return await prepare(await release(),true);
+  }catch(error){
+   console.warn('Using the backup island build.',error);
+   $('stage').textContent='Loading backup island';
+   return prepare(fallback,false);
+  }
  }
  async function start(){
   $('notice').hidden=true;
   $('transfer').hidden=false;
   try{
-   const result = await fetch(url);
-   if (!result.ok) throw Error('Game request failed ('+result.status+')');
-   const reader=result.body.getReader(), parts=[];
-   let n=0;
-   for(;;){
-    const {value,done}=await reader.read();
-    if(done) break;
-    n+=value.length;
-    parts.push(value);
-    progress(n);
-   }
-   if(n!==size)throw Error('Incomplete transfer');
-   $('stage').textContent='Preparing the island';
-   const data=new Blob(parts);
-   const hash=await crypto.subtle.digest('SHA-256',await data.arrayBuffer());
-   if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error('Unexpected game data');
-   const stream=data.stream().pipeThrough(new DecompressionStream('gzip'));
-   const html=await new Response(stream).text();
-   // Load the verified offline release as the top document. This keeps
-   // pointer lock, fullscreen, deep links and local voice exports intact.
-   const doc=new DOMParser().parseFromString(html,'text/html');
-   const scripts=Array.from(doc.querySelectorAll('script:not([type])'));
-   if(scripts.length!==2||!doc.getElementById('front'))throw Error('Wrong game format');
+   const {doc,scripts,tracks,commit}=await load();
+   if(tracks)globalThis.AFTERTIDE_MIX=tracks;
+   document.documentElement.dataset.aftertideCommit=commit;
    // Keep the site preview and favicon in place across the transition.
    const skin=document.querySelector('style');
    document.querySelector('link[rel=preload]')?.remove();
