@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071816">
+<title>Aftertide — Vesper Island</title>
+<meta name="description" content="The Marlow wrecked on the reef. Your daughter is missing. Get a truck running and make it across an island of dinosaurs. Play Aftertide in your desktop browser.">
+<link rel="canonical" href="https://saivenna.com/anythingbutstudying">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aftertide — Vesper Island">
+<meta property="og:description" content="A dinosaur survival game we made while studying for finals. Play in your desktop browser with a keyboard and mouse.">
+<meta property="og:url" content="https://saivenna.com/anythingbutstudying">
+<meta property="og:image" content="https://saivenna.com/aftertide-assets/aftertide.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Aftertide. A stranded traveler, a Brachiosaurus and a hidden T. rex at sunset on Vesper Island.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23071b24'/%3E%3Cpath d='M6 30q4 4 9 0t9 0 9 0 9 0M6 37q4 4 9 0t9 0 9 0 9 0M11 25L23 10l14 15' stroke='%23ffbd60' stroke-width='3.4' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="/aftertide-assets/cover.jpg">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:#061421;color:#fff4d5;font:500 16px/1.5 system-ui,-apple-system,sans-serif}
+main{position:relative;min-height:100vh;min-height:100svh;background:linear-gradient(0deg,#03111ef5 0%,#03111e7a 19%,transparent 44%),url('/aftertide-assets/cover.jpg') center/cover no-repeat;isolation:isolate}
+#mast{position:absolute;left:6.3vw;top:14.5%;width:min(38vw,70vh,1000px);filter:drop-shadow(0 5px 14px #0005)}
+#mast svg{width:100%;display:block;overflow:visible}
+.kicker,#status{display:flex;align-items:center;gap:1.3vw;font-weight:700;font-size:clamp(11px,min(1vw,1.52vh),19px);letter-spacing:.26em;color:#ffbd55;text-transform:uppercase}
+.kicker{margin-bottom:2.7vh}
+#mast .kicker svg{width:3.9em;height:1.55em;stroke-width:1.8}
+#dock{position:absolute;left:6.3vw;bottom:10%;width:min(87.4vw,430px);text-shadow:0 1px 5px #0009}
+#status{justify-content:space-between;font-size:13px;letter-spacing:.19em;color:#fff7e2}
+#percent{color:#ffbe4d;font-variant-numeric:tabular-nums}
+#bar{width:100%;height:4px;background:#d6e3d638;margin-top:15px}
+#bar i{background:#ffba43;width:100%;display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform .15s linear}
+h1{font-size:22px;letter-spacing:-.03em;margin:0}
+p{margin:7px 0 20px;text-wrap:pretty;line-height:1.55}
+button{background:#ffbd51;color:#071822;cursor:pointer;min-height:46px;padding:0 20px;border:0;text-transform:uppercase;font:700 12px system-ui;letter-spacing:.08em;clip-path:polygon(0 0,100% 0,100% 85%,96% 100%,0 100%)}
+button+button{background:none;color:#fff5dc;clip-path:none}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+#address{width:100%;padding:10px;font-size:16px;border:1px solid #ffd288;background:#091926;color:#ffdc95}
+noscript{position:absolute;bottom:3vh;left:6.3vw}
+@media(max-width:700px),(orientation:portrait){
+ main{background:linear-gradient(0deg,#03111e 0%,#03111ec7 25%,transparent 58%),url('/aftertide-assets/cover.jpg') 71% 50%/cover no-repeat}
+ #mast{top:10%;width:79vw}
+ #dock{bottom:max(7vh,env(safe-area-inset-bottom))}
+ .kicker{gap:12px;margin-bottom:1.8vh}
+}
+@media(max-height:500px){#mast{top:8%;width:39vw}#dock{bottom:5%;width:88vw}p{margin:3px 0 10px}main{background-image:linear-gradient(0deg,#03111e 0%,#03111eaa 40%,transparent 68%),url('/aftertide-assets/cover.jpg')}}
+</style>
+</head>
+<body>
+<main>
+<div id="mast">
+  <div class="kicker"><svg fill="none" viewBox="0 0 49 20" stroke="currentColor"><path d="M1 9Q6 12 12 9T24 9T36 9T48 9M1 14Q6 17 12 14T24 14T36 14T48 14M16 7L22 1L31 8"/></svg>Vesper Island</div>
+  <svg viewBox="0 0 694 127" aria-label="Aftertide" role="img">
+   <defs>
+    <filter id="erode" x="0%" y="0%" width="100%" height="100%">
+     <feTurbulence baseFrequency=".48 .35" numOctaves="3" type="fractalNoise" seed="55" result="static"/>
+     <feColorMatrix in="static" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.6 3.6 3.6 0 -3.67"/>
+    </filter>
+    <mask id="worn"><rect width="694" height="127" filter="url(#erode)" fill="white"/></mask>
+   </defs>
+   <g fill="#fff4d5" fill-rule="evenodd" >
+    <path d="M0 125L21 2H55L76 125H51L48 101H27L24 125ZM30 81H45L38 24Z"/>
+    <path d="M86 2H149V23H111V54H143V75H111V125H86Z"/>
+    <path d="M159 2H224V23H204V125H179V23H159Z"/>
+    <path d="M236 2H297V23H261V51H292V72H261V104H298V125H236Z"/>
+    <path d="M311 2H352Q380 2 380 29V52Q380 67 367 72L384 125H357L343 77H336V125H311ZM336 23V56H346Q355 56 355 47V31Q355 23 346 23Z"/>
+    <path d="M391 2H458V23H437V125H412V23H391Z"/>
+    <path d="M471 2H496V125H471Z"/>
+    <path d="M514 2H552Q584 2 584 33V94Q584 125 552 125H514ZM539 23V104H547Q559 104 559 91V36Q559 23 547 23Z"/>
+    <path d="M601 2H663V23H626V51H658V72H626V104H664V125H601Z"/>
+   </g>
+  </svg>
+ </div>
+
+<div id="dock">
+ <div id="transfer" hidden>
+  <div id="status"><span id="stage">Loading Vesper Island</span><span id="percent">0%</span></div>
+  <div id="bar" role="progressbar" aria-label="Game download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+ </div>
+ <div id="notice" hidden>
+  <h1 id="heading">Bring a keyboard and mouse</h1>
+  <p id="detail">Play Aftertide in a desktop browser. Copy the link to send it to your computer.</p>
+  <button id="copy">Copy link</button><button id="proceed">Load anyway</button>
+  <input id="address" readonly hidden aria-label="Game link">
+ </div>
+</div>
+<noscript>Enable JavaScript to play Aftertide.</noscript>
+</main>
+<script>
+'use strict';
+(() => {
+ const $ = id => document.getElementById(id);
+ const link = location.href;
+ const size = 27583863;
+ const digest = '097eb1fb87cff5d9f7a627a99ec3059e5bdae0a572d60865557a60d0a17fce86';
+ const url = '/aftertide-assets/island-097eb1fb87cff5d9.bin';
+ $('copy').onclick = async () => {
+   try {
+     await navigator.clipboard.writeText(link);
+     $('copy').textContent = 'Link copied';
+   } catch {
+     $('address').hidden=false;
+     $('address').value=link;
+     $('address').select();
+   }
+ };
+ function progress(bytes){
+   const pc = Math.min(100,Math.floor(100*bytes/size));
+   $('bar').setAttribute('aria-valuenow',pc);
+   $('bar').firstElementChild.style.transform='scaleX('+(pc/100)+')';
+   $('percent').textContent=pc+'%';
+ }
+ async function start(){
+  $('notice').hidden=true;
+  $('transfer').hidden=false;
+  try{
+   const result = await fetch(url);
+   if (!result.ok) throw Error('Game request failed ('+result.status+')');
+   const reader=result.body.getReader(), parts=[];
+   let n=0;
+   for(;;){
+    const {value,done}=await reader.read();
+    if(done) break;
+    n+=value.length;
+    parts.push(value);
+    progress(n);
+   }
+   if(n!==size)throw Error('Incomplete transfer');
+   $('stage').textContent='Preparing the island';
+   const data=new Blob(parts);
+   const hash=await crypto.subtle.digest('SHA-256',await data.arrayBuffer());
+   if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error('Unexpected game data');
+   const stream=data.stream().pipeThrough(new DecompressionStream('gzip'));
+   const html=await new Response(stream).text();
+   // Load the verified offline release as the top document. This keeps
+   // pointer lock, fullscreen, deep links and local voice exports intact.
+   const doc=new DOMParser().parseFromString(html,'text/html');
+   const scripts=Array.from(doc.querySelectorAll('script:not([type])'));
+   if(scripts.length!==2||!doc.getElementById('front'))throw Error('Wrong game format');
+   // Keep the site preview and favicon in place across the transition.
+   const skin=document.querySelector('style');
+   document.querySelector('link[rel=preload]')?.remove();
+   for(const node of Array.from(doc.head.childNodes)){
+     if(node.nodeType===Node.COMMENT_NODE||node.nodeName==='STYLE')document.head.appendChild(document.adoptNode(node));
+   }
+   skin.remove();
+   document.body.replaceWith(document.adoptNode(doc.body));
+   for(const original of scripts){
+    const run=document.createElement('script');
+    run.textContent=original.textContent;
+    original.replaceWith(run);
+   }
+  }catch(error){
+   console.error(error);
+   if(!$('notice'))return;
+   $('transfer').hidden=true;
+   $('notice').hidden=false;
+   $('heading').textContent='Couldn’t load the island';
+   $('detail').textContent='Check your connection and try again in a current desktop browser.';
+   $('proceed').textContent='Try again';
+   $('proceed').onclick=()=>location.reload();
+  }
+ }
+ $('proceed').onclick=start;
+ if(!window.DecompressionStream||!window.crypto?.subtle){
+   $('heading').textContent='Use a current desktop browser';
+   $('detail').textContent='Open this link in the latest Chrome, Edge, Firefox or Safari on a computer.';
+   $('proceed').hidden=true;
+   $('notice').hidden=false;
+ }else if(matchMedia('(pointer: coarse) and (hover: none)').matches){
+   $('notice').hidden=false;
+ }else start();
+})();
+</script>
+</body>
+</html>
