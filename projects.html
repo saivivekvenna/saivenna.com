@@ -180,6 +180,9 @@
         }
         .proj:hover { background-color: #fffdf7; }
         .proj.open { background-color: #fffdf7; }
+        a.proj { display: block; }
+        a.proj:focus-visible { outline: 2px solid #6b6357; }
+        a.proj:hover .chevron { transform: translateX(2px); }
 
         .proj-head {
             display: flex;
@@ -345,21 +348,34 @@
                     <div class="proj" id="epicurus-project" data-project-slug="epicurus" onclick="toggleProject(event, this)">
                         <div class="proj-head">
                             <div class="proj-main">
-                                <div class="proj-title"><span class="chevron">›</span>Epicurus</div>
+                                <div class="proj-title"><span class="chevron">›</span>Epicurus<img
+                                        src="/logos/epicurus.png" alt="" width="16" height="16" class="brightness-0"></div>
                             </div>
                             <span class="proj-date">2026</span>
                         </div>
                         <div class="proj-body">
                             <div class="proj-body-inner">
                                 <div class="proj-detail">
-                                    <p>Epicurus gives researchers the reach of a thousand postdocs: a human-directed AI system that can autonomously generate novel biomedical hypotheses, test them in silico and in the wet lab, and iterate from the results. It uses multi-agent reasoning over a biomedical knowledge graph to support hypothesis generation, target discovery, and evidence-backed scientific discovery workflows.</p>
+                                    <p>We’re building modular instruments for AI-driven biology. In our design, one robot
+                                        moves sample trays between instruments in a single rack. Each instrument returns
+                                        measurements an AI agent can use to plan the next experiment.</p>
                                     <div class="links" onclick="event.stopPropagation()">
-                                        <a href="https://tryepicurus.com" target="_blank" rel="noopener noreferrer">Live</a>
+                                        <a href="https://epicurus.bio/" target="_blank" rel="noopener noreferrer">epicurus.bio</a>
+                                        <a href="/epicurus/titration/">Autonomous titration</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    <a class="proj entry" href="/epicurus/titration/" onclick="event.stopPropagation()">
+                        <div class="proj-head">
+                            <div class="proj-main">
+                                <div class="proj-title"><span class="chevron" aria-hidden="true">›</span>Autonomous titration with a 3D printer</div>
+                            </div>
+                            <span class="proj-date">Nov 2026</span>
+                        </div>
+                    </a>
 
                     <div class="proj" onclick="toggleProject(event, this)">
                         <div class="proj-head">

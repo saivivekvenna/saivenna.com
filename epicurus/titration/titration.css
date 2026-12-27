@@ -1,0 +1,217 @@
+@font-face {
+    font-family: 'Fira Code';
+    font-weight: 300 700;
+    font-display: swap;
+    src: url('/fonts/fira-code.woff2') format('woff2');
+}
+
+:root {
+    --paper: #fbf7ee;
+    --ink: #15130f;
+    --text: #524b40;
+    --muted: #776b58;
+    --rule: #dfd5c2;
+    --accent: #226560;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    padding: 3.5rem;
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 55rem);
+    gap: 3.5rem;
+    color: var(--text);
+    background: var(--paper);
+    font: 400 0.875rem/1.72 'Fira Code', Menlo, Consolas, monospace;
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, figure, ol { margin: 0; }
+h1, h2, nav, a { color: var(--ink); }
+button { background: transparent; padding: 0; border: none; font: inherit; color: inherit; cursor: pointer; }
+a { text-decoration: none; }
+a:focus-visible, button:focus-visible, video:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+nav {
+    position: sticky;
+    top: 2.5rem;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 0.5rem;
+    line-height: 1.5rem;
+}
+nav a[aria-current] { font-weight: 600; }
+nav a:hover, .byline a:hover, footer > a:hover { text-decoration: underline; }
+main {
+    min-width: 0;
+    border-left: 1px solid #d8cfbf;
+    padding-left: 3.5rem;
+}
+.page-content { transition: opacity 0.24s, filter 0.24s; }
+.is-leaving .page-content { opacity: 0; filter: blur(4px); }
+.byline, .byline a, .links, figcaption, #recordings {
+    display: flex;
+    align-items: center;
+}
+.byline {
+    gap: 0.8rem;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.5rem;
+}
+.byline a { gap: 0.48rem; font-weight: 500; }
+.byline img { filter: brightness(0); }
+.byline > span { color: #a89c84; }
+h1 {
+    font-size: clamp(1.38rem, 2.3vw, 1.9rem);
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    margin: 0.85rem 0 1rem;
+}
+p { max-width: 83ch; }
+header p { max-width: 81ch; text-wrap: balance; }
+.footage {
+    margin-top: 1.65rem;
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    gap: 1rem;
+    scroll-margin-top: 1rem;
+}
+.player {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #171510;
+}
+video, .preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.player:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+.play svg {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.75rem;
+    border-radius: 50%;
+    background: var(--paper);
+    fill: var(--ink);
+    box-shadow: 0 1px 12px #0003;
+    transition: transform .18s ease;
+}
+.play:hover svg { transform: scale(1.08); }
+figcaption {
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0 0;
+    color: var(--ink);
+    font-size: 0.76rem;
+}
+figcaption > span:last-of-type, small { font-size: 0.7rem; color: var(--muted); }
+.side figcaption p { display: none; }
+#recordings { gap: 1.1rem; }
+#recordings a { color: var(--muted); border-bottom: 1px solid transparent; }
+#recordings a[aria-current], #recordings a:hover {
+    color: var(--ink);
+    border-color: currentColor;
+}
+#recordings a[aria-current] { font-weight: 500; }
+section { margin-top: 2.7rem; }
+h2 { font-size: 1em; font-weight: 600; margin-bottom: 1rem; }
+h2 > span { color: var(--muted); margin-right: 0.25rem; font-weight: 500; }
+.moments {
+    list-style: none;
+    padding: 0;
+    margin: 1.4rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.82rem;
+}
+.moments a {
+    display: grid;
+    grid-template-columns: 4.7rem 1fr;
+    gap: 1rem;
+    padding: 0.85rem 0.4rem;
+    color: var(--text);
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+}
+.moments a:hover, .moments a:focus-visible { background: #fffdf7; color: var(--ink); }
+.stamp {
+    color: var(--accent);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+.stamp::before {
+    content: "";
+    border: 0.3rem solid transparent;
+    border-right: none;
+    border-left: 0.45rem solid;
+}
+.moments a[aria-current] { color: var(--ink); background: #f2ede1; }
+.design {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 1.6rem;
+}
+.preview img { border-radius: 5px; }
+.links { gap: 0.6rem 1.2rem; flex-wrap: wrap; margin: 1rem 0 0.35rem; font-size: 0.82rem; }
+.links a, footer p a, .back {
+    text-decoration: underline dotted #8d826f;
+    text-underline-offset: 4px;
+}
+.links a:hover, footer p a:hover, .back:hover { text-decoration: underline; }
+footer {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.2rem;
+    font-size: 0.8rem;
+}
+footer > a { display: inline-block; margin-top: 1.5rem; }
+
+@media (max-width: 960px) {
+    body { padding: 2.5rem; gap: 2.5rem; font-size: 0.82rem; }
+    main { padding-left: 2.5rem; }
+    .design { grid-template-columns: 0.85fr 1.15fr; gap: 1rem; }
+}
+@media (max-width: 767px) {
+    body { display: block; padding: 1.5rem; }
+    nav { position: static; flex-direction: row; justify-content: flex-end; gap: 1.3rem; margin: 0 0 2.35rem; }
+    main { border-left: 0; padding-left: 0; }
+    .footage { gap: 0.75rem; }
+    .design { display: block; }
+    .preview { display: block; max-width: 26rem; margin-bottom: 1.25rem; }
+    section { margin-top: 2rem; }
+}
+@media (max-width: 560px) {
+    .byline { font-size: 0.72rem; gap: 0.65rem; }
+    .footage { grid-template-columns: 1fr; gap: 1rem; }
+    .side { display: grid; grid-template-columns: minmax(0, 45%) 1fr; gap: 1.1rem; align-items: center; }
+    .side figcaption { flex-wrap: wrap; padding: 0; }
+    .side figcaption p { display: block; color: var(--text); }
+    .side .play svg { width: 2.6rem; height: 2.6rem; padding: 0.6rem; }
+    .moments a { grid-template-columns: 4rem 1fr; padding: 0.8rem 0; gap: 0.55rem; }
+    .moments, .links { font-size: 0.78rem; }
+    .stamp { gap: 0.35rem; }
+    #recordings a { padding: 0.25rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .play svg, .page-content { transition: none; }
+    .play:hover svg { transform: none; }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Titrator CAD · Epicurus — Sai Venna</title>
+    <link rel="icon" type="image/png" href="/tab_icon.png">
+    <link rel="stylesheet" href="titration.css">
+    <style>
+        body { display: block; padding: clamp(1.2rem, 4vw, 3rem); }
+        header, .views, .selection {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        header, .selection { font-size: 0.8rem; }
+        header a { white-space: nowrap; }
+        h1 { margin: 1.5rem 0 0.5rem; font-size: 1.35rem; }
+        .views { justify-content: start; gap: 0.3rem 1.35rem; margin: 1.2rem 0 0.8rem; }
+        .views button { border-bottom: 1px solid transparent; min-height: 2.2rem; font-size: 0.8rem; }
+        .views button[aria-pressed="true"], .views button:hover {
+            color: var(--ink);
+            border-color: currentColor;
+        }
+        #viewport {
+            height: clamp(340px, 60dvh, 62rem);
+            background: #f6f7f5;
+            border: 1px solid var(--rule);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        #cad, #fallback { display: block; width: 100%; height: 100%; touch-action: none; object-fit: contain; }
+        .selection { margin: 1rem 0; font-size: 0.78rem; }
+        #part-name { color: var(--ink); overflow-wrap: anywhere; }
+        #status { color: var(--muted); font-size: 0.73rem; }
+        @media (max-width: 560px) {
+            header { gap: 0.6rem; font-size: 0.73rem; }
+            #viewport { height: 53dvh; }
+            .views { gap: 0.25rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="back" href="./">← Autonomous titration</a>
+        <a class="back" href="/project-assets/titration/cad/titrator-design.zip" download>Download CAD ↓</a>
+    </header>
+    <h1>Titrator assembly</h1>
+    <p>Early concept for the Ender 3. The white tray holds the cups and the teal mount guides the tube and stirring rod. All dimensions are in millimetres.</p>
+
+    <div class="views" role="group" aria-label="Model views" hidden>
+        <button data-view="bed">Bed detail</button>
+        <button data-view="full">Full printer</button>
+        <button data-view="top">Top</button>
+        <button data-view="fixtures">Fixtures</button>
+    </div>
+    <div id="viewport">
+        <canvas id="cad" aria-label="Interactive 3D assembly of the titration fixtures on the printer bed" hidden></canvas>
+        <img id="fallback" src="/project-assets/titration/cad/bed-detail.jpg" alt="The proposed sample cups, tray and tool holder">
+    </div>
+    <div class="selection">
+        <div aria-live="polite">
+            <strong id="part-name"></strong>
+            <span id="part-kind"></span>
+            <div id="part-size"></div>
+        </div>
+        <p id="status" role="status"></p>
+    </div>
+    <script type="application/json" id="cad-data"></script>
+    <script type="module">
+        // Reuse the original CAD viewer. Only load the mesh on this page.
+        const status = document.getElementById('status');
+        status.textContent = 'Loading the 3D model…';
+        try {
+            const base = '/project-assets/titration/cad/';
+            const response = await fetch(base + 'scene.json');
+            if (!response.ok) throw new Error('Could not load geometry');
+            document.getElementById('cad-data').textContent = await response.text();
+            document.getElementById('fallback').hidden = true;
+            document.getElementById('cad').hidden = false;
+            await import(base + 'viewer.bundle.js');
+            document.querySelector('.views').hidden = false;
+            document.getElementById('part-name').textContent = 'Select a part to see its dimensions.';
+
+            // Frame the full-width bed on portrait screens and leave room to orbit.
+            const { camera, renderer, scene, vector } = window.cadView;
+            const viewport = document.getElementById('viewport');
+            new ResizeObserver(() => {
+                camera.zoom = Math.min(0.92, 0.97 * viewport.clientWidth / viewport.clientHeight);
+                camera.updateProjectionMatrix();
+                if (vector) renderer.render(scene, camera);
+            }).observe(viewport);
+        } catch {
+            document.getElementById('cad').hidden = true;
+            document.getElementById('fallback').hidden = false;
+            status.textContent = 'The interactive model is unavailable. Download the CAD files to inspect the assembly.';
+        }
+    </script>
+</body>
+</html>

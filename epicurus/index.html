@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Epicurus - sai venna</title>
-    <meta name="description" content="Epicurus gives researchers the reach of a thousand postdocs: autonomously generating biomedical hypotheses, testing them in silico and in the wet lab, and iterating under human direction.">
+    <meta name="description" content="At Epicurus, we’re building modular instruments for AI-driven biology. One robot moves samples between instruments in a single rack.">
     <link rel="canonical" href="https://saivenna.com/epicurus/">
     <link rel="icon" type="image/png" href="/tab_icon.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -130,20 +130,55 @@
             <div class="absolute w-px h-full bg-[#d8cfbf] left-0 hidden md:block"></div>
 
             <article class="pl-0 md:pl-14 pt-6 md:pt-0">
-                <h1 class="font-semibold mb-7 text-black text-balance text-lg">Epicurus</h1>
+                <h1 class="mb-7">
+                    <img src="/logos/epicurus-wordmark.png" alt="Epicurus" width="120" height="28" class="brightness-0">
+                </h1>
 
                 <section class="mt-5">
                     <h2 class="font-semibold mb-4 text-black">
                         <span class="text-neutral-600">01</span>
-                        biomedical hypothesis discovery
+                        modular instruments for AI-driven biology
                     </h2>
-                    <p class="mt-7 text-[#6b6357]">
-                        Epicurus gives researchers the reach of a thousand postdocs: a human-directed AI system that can autonomously generate novel biomedical hypotheses, test them in silico and in the wet lab, and iterate from the results. It uses multi-agent reasoning over a biomedical knowledge graph to support hypothesis generation, target discovery, and evidence-backed scientific discovery workflows.
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div>
+                            <p class="text-[#6b6357]">
+                                We’re building a lab that fits in a single rack. Each instrument slides out
+                                so researchers can swap in a new one. One robot moves sample trays between them.
+                            </p>
+                            <p class="mt-4 text-[#6b6357]">
+                                We’re designing the software so an AI agent can run an experiment, read the
+                                measurements and decide what to test next.
+                            </p>
+                            <p class="mt-5">
+                                <a class="fancy-link-wrapper" href="https://epicurus.bio/" target="_blank" rel="noopener noreferrer">
+                                    <span class="fancy-link">epicurus.bio</span>
+                                </a>
+                            </p>
+                        </div>
+                        <img class="w-44 sm:w-48 h-auto self-center shrink-0" width="805" height="920"
+                            src="/project-assets/epicurus/rack.webp"
+                            alt="Epicurus rack design with one instrument sliding out of the front">
+                    </div>
+                </section>
+
+                <section class="mt-10">
+                    <h2 class="font-semibold mb-4 text-black">
+                        <span class="text-neutral-600">02</span>
+                        <a class="fancy-link-wrapper" href="/epicurus/titration/"><span
+                                class="fancy-link">autonomous titration</span></a> · early prototype
+                    </h2>
+                    <p class="text-[#6b6357]">
+                        We fitted an Ender 3 with a pump and a webcam. An AI agent used the live video
+                        to decide when to add iodine, stir the sample and check its colour during a vitamin C titration.
                     </p>
-                    <p class="mt-5">
-                        <a class="fancy-link-wrapper" href="https://tryepicurus.com" target="_blank" rel="noopener noreferrer">
-                            <span class="fancy-link">tryepicurus.com</span>
-                        </a>
+                    <video class="mt-5 w-full rounded" controls playsinline preload="none" width="1200" height="800"
+                        aria-label="Overhead time-lapse of our titration prototype, 2 minutes 30 seconds, silent"
+                        poster="/project-assets/titration/overhead.jpg" src="/project-assets/titration/timelapse.mp4">
+                        <a href="/project-assets/titration/timelapse.mp4">Watch the time-lapse</a>
+                    </video>
+                    <p class="mt-4">
+                        <a class="fancy-link-wrapper entry" href="/epicurus/titration/"><span
+                                class="fancy-link">Full recording, run notes and 3D model</span> →</a>
                     </p>
                 </section>
             </article>

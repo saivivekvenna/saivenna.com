@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Autonomous titration · Epicurus — Sai Venna</title>
+    <meta name="description" content="We gave an AI agent an Ender 3, a pump and a webcam to run a vitamin C titration. Watch the experiment, follow the decisions and explore the early CAD model.">
+    <link rel="icon" type="image/png" href="/tab_icon.png">
+    <link rel="preload" href="/fonts/fira-code.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="titration.css">
+    <script defer src="/page-transition.js"></script>
+    <script defer src="titration.js"></script>
+</head>
+<body>
+    <nav aria-label="Main">
+        <a class="nav-link" href="/index.html">home</a>
+        <a class="nav-link" href="/projects.html" aria-current="location">projects</a>
+        <a class="nav-link" href="/writing.html">writing</a>
+    </nav>
+
+    <main class="page-content">
+        <article>
+            <header>
+                <div class="byline">
+                    <a href="/epicurus/" class="entry"><img src="/logos/epicurus.png" width="16" height="16" alt="">Epicurus</a>
+                    <span aria-hidden="true">/</span>
+                    <time datetime="2026-11-20">November 20, 2026</time>
+                </div>
+                <h1>Autonomous titration</h1>
+                <p>We gave an AI agent a 3D printer, a pump and a webcam. Could it tell when to add more iodine during a vitamin C titration just by watching the sample?</p>
+            </header>
+
+            <div class="footage" id="footage">
+                <figure>
+                    <div class="player">
+                        <video id="overhead" width="1200" height="800" controls playsinline preload="none"
+                            poster="/project-assets/titration/overhead.jpg" src="/project-assets/titration/timelapse.mp4"
+                            aria-label="Overhead time-lapse of the titration, silent" aria-describedby="overhead-notes">
+                            <a href="/project-assets/titration/timelapse.mp4">Watch the time-lapse</a>
+                        </video>
+                        <button type="button" class="play" aria-label="Play overhead video" hidden>
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg>
+                        </button>
+                    </div>
+                    <figcaption>
+                        <div id="recordings" aria-label="Overhead recording" role="group">
+                            <a href="/project-assets/titration/timelapse.mp4" data-duration="150" aria-current="true">Time-lapse</a>
+                            <a href="/project-assets/titration/session.mp4" data-duration="3713.9">Full run</a>
+                        </div>
+                        <span id="duration" aria-live="polite">2:30</span>
+                    </figcaption>
+                </figure>
+                <figure class="side">
+                    <div class="player">
+                        <video id="side" width="720" height="1280" controls playsinline preload="none"
+                            poster="/project-assets/titration/close-up.jpg" src="/project-assets/titration/close-up.mp4"
+                            aria-label="Close-up of the tube moving between cups, silent" aria-describedby="close-notes">
+                            <a href="/project-assets/titration/close-up.mp4">Watch the close-up</a>
+                        </video>
+                        <button type="button" class="play" aria-label="Play close-up" hidden>
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg>
+                        </button>
+                    </div>
+                    <figcaption>
+                        <span>Close-up</span><span>0:39</span>
+                        <p>Watch how the bed slides a cup under the tube, then moves in sync with the head to stir.</p>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <section aria-labelledby="run-title">
+                <h2 id="run-title"><span>01</span> the experiment</h2>
+                <p id="overhead-notes">We taped four cups to the bed of an Ender&nbsp;3. One held lemon juice and starch. After each dose of iodine, the agent looked for a blue-black colour that lasted after stirring. That would tell it the titration had reached its endpoint.</p>
+
+                <ol class="moments" aria-label="Jump to a moment in the overhead recording">
+                    <li>
+                        <a href="/project-assets/titration/timelapse.mp4#t=28" data-second="705">
+                            <span class="stamp">0:28</span>
+                            <span>The printer moves the tube to the water cup for three rinses.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/project-assets/titration/timelapse.mp4#t=49" data-second="1215">
+                            <span class="stamp">0:49</span>
+                            <span>The pump delivers the first dose. The head stirs and moves out of the camera’s way.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/project-assets/titration/timelapse.mp4#t=64" data-second="1594">
+                            <span class="stamp">1:04</span>
+                            <span>The agent switches from drawing a batch of iodine to picking up one dose at a time.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/project-assets/titration/timelapse.mp4#t=117" data-second="2900">
+                            <span class="stamp">1:57</span>
+                            <span>After six doses the sample still looks pale. The agent goes back for a seventh.</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/project-assets/titration/timelapse.mp4#t=138" data-second="3417">
+                            <span class="stamp">2:18</span>
+                            <span>The pump pushes air through the tube while the head traces circles to mix the sample.</span>
+                        </a>
+                    </li>
+                </ol>
+
+                <p>The agent changed how it drew and mixed the iodine as the run progressed. The hardest part was judging the colour. The sample darkened just as the lighting changed, and we stopped the run when the printer’s Z-axis slipped. We couldn’t confirm the endpoint.</p>
+            </section>
+
+            <section aria-labelledby="hardware-title">
+                <h2 id="hardware-title"><span>02</span> from CAD to the bench</h2>
+                <div class="design">
+                    <a class="preview entry" href="model.html" aria-label="Explore the early titrator design in 3D">
+                        <img src="/project-assets/titration/cad/bed-detail.jpg" loading="lazy" alt="CAD rendering of a cup carrier, dispensing tube and stirring rod on the printer bed" width="1700" height="1200">
+                    </a>
+                    <div>
+                        <p id="close-notes">Our first design called for a printed tray and a holder for the tube and stirring rod. For the test, we used clear cups and tape. Moving the bed and carriage together let us stir without a separate motor.</p>
+                        <div class="links">
+                            <a class="entry" href="model.html">Explore in 3D →</a>
+                            <a href="/project-assets/titration/cad/titrator-design.zip" download>Download CAD ↓</a>
+                        </div>
+                        <small>STEP, STL, GLB and dimensions · 1.3 MB</small>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <p>Our team at <a class="entry" href="/epicurus/">Epicurus</a> included Jamie (biology), Olive (hardware) and me (software).</p>
+                <a class="nav-link" href="/projects.html">← All projects</a>
+            </footer>
+        </article>
+    </main>
+</body>
+</html>
